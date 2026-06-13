@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Swiggy Dineout — Dine-In User Journey Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#FC8019; --ember:#D6451B; --clay:#B23A1E; --ink:#2A2521;
+  --paper:#FFF8F1; --card:#FFFFFF; --line:#F0E4D8; --muted:#8A7A6B;
+  --green:#15795C; --green-bg:#E7F4EE; --pain:#B23A1E; --pain-bg:#FBEAE4;
+  --amber:#B7791F;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Inter,system-ui,sans-serif;line-height:1.5;
+  -webkit-font-smoothing:antialiased;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px 90px;}
+.lbl{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px;}
+
+/* hero */
+header.hero{padding:54px 0 26px;}
+.eyebrow{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ember);font-weight:700;}
+.eyebrow .dot{color:var(--orange);}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-.02em;
+  margin:.28em 0 .2em;max-width:16ch;}
+h1 .accent{color:var(--orange);}
+.thesis{font-size:clamp(16px,2vw,19px);color:#5c5046;max-width:62ch;margin:0 0 22px;}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+.tag{background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;font-size:13px;color:#5c5046;}
+.tag b{color:var(--ink);font-weight:600;}
+
+/* curve panel */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:22px 24px 12px;margin:30px 0 14px;
+  box-shadow:0 14px 40px -28px rgba(118,60,10,.5);}
+.panel h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:18px;
+  margin:0 0 2px;letter-spacing:-.01em;}
+.panel .sub{color:var(--muted);font-size:13px;margin:0 0 6px;}
+.curve{width:100%;height:auto;display:block;}
+.curve .grid{stroke:#F2E8DC;stroke-width:1;}
+.curve .ylab{fill:var(--muted);font-family:"Space Mono",monospace;font-size:11px;text-anchor:end;}
+.curve .area{fill:url(#g);opacity:.16;}
+.curve .cline{fill:none;stroke:var(--orange);stroke-width:3.5;stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s ease-out forwards;}
+@keyframes draw{to{stroke-dashoffset:0}}
+.curve .node circle{fill:#fff;stroke:var(--orange);stroke-width:3;}
+.curve .node.pos circle{stroke:var(--green);}
+.curve .node.neu circle{stroke:var(--amber);}
+.curve .node.neg circle{stroke:var(--clay);}
+.curve .nlbl{font-family:Inter,sans-serif;font-size:12px;font-weight:600;text-anchor:middle;fill:var(--ink);}
+.curve .node.pos .nlbl{fill:var(--green);} .curve .node.neg .nlbl{fill:var(--clay);} .curve .node.neu .nlbl{fill:var(--amber);}
+.curve .nnum{font-family:"Space Mono",monospace;font-size:12px;font-weight:700;text-anchor:middle;fill:var(--muted);}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);
+  padding:4px 4px 10px;}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:middle;}
+
+/* sections */
+.sec-h{display:flex;align-items:baseline;gap:14px;margin:46px 0 18px;
+  padding-bottom:12px;border-bottom:2px solid var(--ink);}
+.sec-h .k{font-family:"Space Mono",monospace;font-weight:700;font-size:13px;
+  letter-spacing:.16em;color:#fff;background:var(--ember);padding:5px 11px;border-radius:7px;}
+.sec-h.two .k{background:var(--clay);}
+.sec-h h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:clamp(22px,3.4vw,30px);margin:0;letter-spacing:-.01em;}
+.sec-h .count{margin-left:auto;font-size:13px;color:var(--muted);font-family:"Space Mono",monospace;}
+
+/* cards */
+.cards{display:flex;flex-direction:column;gap:18px;}
+.card{position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:22px 24px 20px;
+  border-left:5px solid var(--orange);
+  box-shadow:0 10px 34px -30px rgba(118,60,10,.7);}
+.card.pos{border-left-color:var(--green);}
+.card.neu{border-left-color:var(--amber);}
+.card.neg{border-left-color:var(--clay);}
+.card-h{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.card-n{font-family:"Space Mono",monospace;font-weight:700;font-size:15px;
+  color:#fff;background:var(--ink);width:38px;height:38px;border-radius:10px;
+  display:grid;place-items:center;flex:none;}
+.card-h h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
+  font-size:20px;margin:0;letter-spacing:-.01em;flex:1;}
+.emo{font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;
+  background:var(--green-bg);color:var(--green);white-space:nowrap;}
+.card.neu .emo{background:#FBF1DC;color:var(--amber);}
+.card.neg .emo{background:var(--pain-bg);color:var(--clay);}
+.goal{margin:0 0 14px;font-size:15px;}
+.goal .lbl{display:inline-block;margin:0 8px 0 0;}
+.goal{padding:10px 14px;background:#FFF4EA;border-radius:10px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.blk p{margin:0;font-size:14.5px;color:#473d34;}
+.chips{display:flex;flex-wrap:wrap;gap:7px;}
+.chip{font-size:12.5px;background:#FBF1E7;border:1px solid var(--line);
+  color:#6b5d4f;padding:4px 10px;border-radius:7px;}
+.think{margin:14px 0;font-size:15px;color:#473d34;
+  border-left:3px solid var(--orange);padding:2px 0 2px 14px;}
+.think i{color:#3a322b;}
+.pp{margin-top:4px;}
+.blk.pain{background:var(--pain-bg);border-radius:12px;padding:13px 15px;}
+.blk.opp{background:var(--green-bg);border-radius:12px;padding:13px 15px;}
+.blk.pain .lbl{color:var(--pain);} .blk.opp .lbl{color:var(--green);}
+
+/* takeaways */
+.take{margin-top:50px;background:var(--ink);color:#fff;border-radius:22px;padding:34px 32px;}
+.take h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:24px;margin:0 0 6px;}
+.take .sub{color:#d9c9ba;margin:0 0 20px;font-size:14px;}
+.take .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.take .ti{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;padding:18px;}
+.take .ti .k{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;
+  color:var(--orange);text-transform:uppercase;}
+.take .ti p{margin:8px 0 0;font-size:14.5px;color:#f3e9df;line-height:1.5;}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:34px;
+  font-family:"Space Mono",monospace;letter-spacing:.04em;}
+
+@media (max-width:720px){
+  .grid2{grid-template-columns:1fr;}
+  .take .grid3{grid-template-columns:1fr;}
+  .card-h{flex-wrap:wrap;} .card-h h3{flex:1 1 100%;order:3}
+}
+@media (prefers-reduced-motion:reduce){
+  .curve .cline{animation:none;stroke-dashoffset:0;}
+}
+@media print{
+  body{background:#fff;}
+  .curve .cline{animation:none;stroke-dashoffset:0;}
+  .card,.panel,.take{box-shadow:none;}
+  .sec-h,.card,.take{break-inside:avoid;}
+  .wrap{padding-bottom:20px;}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FC8019"/><stop offset="1" stop-color="#FC8019" stop-opacity="0"/>
+  </linearGradient>
+</defs></svg>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Swiggy Dineout <span class="dot">&bull;</span> User Journey Map</div>
+    <h1>From a craving to a <span class="accent">half-price</span> table.</h1>
+    <p class="thesis">An end-to-end dine-in journey on Swiggy Dineout — following one diner from the moment they decide to eat out, through discovering and booking a venue, to paying the bill and walking away delighted by the savings.</p>
+    <div class="meta">
+      <span class="tag"><b>Persona</b> &nbsp;Aanya, 27 &middot; Bengaluru professional</span>
+      <span class="tag"><b>Scenario</b> &nbsp;Saturday dinner with friends</span>
+      <span class="tag"><b>Goal</b> &nbsp;A great meal, max savings, minimum friction</span>
+      <span class="tag"><b>Channel</b> &nbsp;Swiggy app &rsaquo; Dineout</span>
+    </div>
+  </header>
+
+  <section class="panel" aria-label="Emotional journey">
+    <h2>The diner&rsquo;s emotional arc</h2>
+    <p class="sub">How Aanya feels across all nine stages. The two dips are where the journey loses her — and where the biggest opportunities sit.</p>
+    <svg viewBox="0 0 1080 240" class="curve" role="img" aria-label="Emotional journey curve across nine stages" preserveAspectRatio="xMidYMid meet">
+  <text x="56" y="42.0" class="ylab">High</text>
+  <text x="56" y="190.0" class="ylab">Low</text>
+  <line x1="70" y1="186.0" x2="1040" y2="186.0" class="grid"/><line x1="70" y1="149.0" x2="1040" y2="149.0" class="grid"/><line x1="70" y1="112.0" x2="1040" y2="112.0" class="grid"/><line x1="70" y1="75.0" x2="1040" y2="75.0" class="grid"/><line x1="70" y1="38.0" x2="1040" y2="38.0" class="grid"/>
+  <path d="M 70.0,75.0 C 91.8,81.7 147.6,98.7 191.2,112.0 C 234.9,125.3 268.9,155.7 312.5,149.0 C 356.1,142.3 390.1,88.3 433.8,75.0 C 477.4,61.7 511.4,81.7 555.0,75.0 C 598.6,68.3 632.6,24.7 676.2,38.0 C 719.9,51.3 753.9,142.3 797.5,149.0 C 841.1,155.7 875.1,95.0 918.8,75.0 C 962.4,55.0 1018.2,44.7 1040.0,38.0 L 1040.0,186.0 L 70.0,186.0 Z" class="area"/>
+  <path d="M 70.0,75.0 C 91.8,81.7 147.6,98.7 191.2,112.0 C 234.9,125.3 268.9,155.7 312.5,149.0 C 356.1,142.3 390.1,88.3 433.8,75.0 C 477.4,61.7 511.4,81.7 555.0,75.0 C 598.6,68.3 632.6,24.7 676.2,38.0 C 719.9,51.3 753.9,142.3 797.5,149.0 C 841.1,155.7 875.1,95.0 918.8,75.0 C 962.4,55.0 1018.2,44.7 1040.0,38.0 " class="cline" pathLength="1"/>
+  <g class="node pos"><circle cx="70.0" cy="75.0" r="7"/><text x="70.0" y="60.0" class="nlbl">Excited</text><text x="70.0" y="210.0" class="nnum">01</text></g><g class="node neu"><circle cx="191.2" cy="112.0" r="7"/><text x="191.2" y="97.0" class="nlbl">Curious</text><text x="191.2" y="210.0" class="nnum">02</text></g><g class="node neg"><circle cx="312.5" cy="149.0" r="7"/><text x="312.5" y="134.0" class="nlbl">Anxious</text><text x="312.5" y="210.0" class="nnum">03</text></g><g class="node pos"><circle cx="433.8" cy="75.0" r="7"/><text x="433.8" y="60.0" class="nlbl">Committed</text><text x="433.8" y="210.0" class="nnum">04</text></g><g class="node pos"><circle cx="555.0" cy="75.0" r="7"/><text x="555.0" y="60.0" class="nlbl">Anticipating</text><text x="555.0" y="210.0" class="nnum">05</text></g><g class="node pos"><circle cx="676.2" cy="38.0" r="7"/><text x="676.2" y="23.0" class="nlbl">Relaxed</text><text x="676.2" y="210.0" class="nnum">06</text></g><g class="node neg"><circle cx="797.5" cy="149.0" r="7"/><text x="797.5" y="134.0" class="nlbl">Hurried</text><text x="797.5" y="210.0" class="nnum">07</text></g><g class="node pos"><circle cx="918.8" cy="75.0" r="7"/><text x="918.8" y="60.0" class="nlbl">Delighted</text><text x="918.8" y="210.0" class="nnum">08</text></g><g class="node pos"><circle cx="1040.0" cy="38.0" r="7"/><text x="1040.0" y="23.0" class="nlbl">Loyal</text><text x="1040.0" y="210.0" class="nnum">09</text></g>
+</svg>
+    <div class="legend">
+      <span><i style="background:var(--green)"></i>Positive (4&ndash;5)</span>
+      <span><i style="background:var(--amber)"></i>Neutral (3)</span>
+      <span><i style="background:var(--clay)"></i>Friction (1&ndash;2)</span>
+    </div>
+  </section>
+
+  <div class="sec-h">
+    <span class="k">UC 1</span>
+    <h2>Finding &amp; booking a venue</h2>
+    <span class="count">Stages 01&ndash;05</span>
+  </div>
+  <div class="cards">
+    <article class="card pos">
+      <header class="card-h">
+        <span class="card-n">01</span>
+        <h3>Trigger & Awareness</h3>
+        <span class="emo">Excited</span>
+      </header>
+      <p class="goal"><span class="lbl">Goal</span>Decide to eat out — and figure out where to go.</p>
+      <div class="grid2">
+        <div class="blk"><span class="lbl">Actions</span><p>Feels the urge to dine out (a craving, an occasion, a plan with friends), opens the Swiggy app, and taps the <b>Dineout</b> tab.</p></div>
+        <div class="blk"><span class="lbl">Touchpoints</span><div class="chips"><span class="chip">Swiggy home screen</span><span class="chip">Dineout entry tab</span><span class="chip">GIRF “Bill Half. Party Full.” banner</span><span class="chip">Push notifications</span></div></div>
+      </div>
+      <p class="think"><span class="lbl">Thinking</span><i>“Where should we go tonight? And can I actually get a good deal on it?”</i></p>
+      <div class="grid2 pp">
+        <div class="blk pain"><span class="lbl">Pain points</span><p>The Dineout tab isn’t obvious to new users, and it’s unclear how it differs from food delivery.</p></div>
+        <div class="blk opp"><span class="lbl">Opportunities</span><p>A personalised “dining out tonight, near you” prompt and live deals surfaced right on the home screen.</p></div>
+      </div>
+    </article>
+    <article class="card neu">
+      <header class="card-h">
+        <span class="card-n">02</span>
+        <h3>Discovery & Search</h3>
+        <span class="emo">Curious</span>
+      </header>
+      <p class="goal"><span class="lbl">Goal</span>Find suitable restaurants nearby.</p>
+      <div class="grid2">
+        <div class="blk"><span class="lbl">Actions</span><p>Searches by name, cuisine or area; browses curated lists like Trending, Family-friendly and Pubs; filters by cost, distance and rating.</p></div>
+        <div class="blk"><span class="lbl">Touchpoints</span><div class="chips"><span class="chip">Search bar</span><span class="chip">Category chips</span><span class="chip">Curated collections</span><span class="chip">Map view</span><span class="chip">Listing cards</span></div></div>
+      </div>
+      <p class="think"><span class="lbl">Thinking</span><i>“What’s open and close by? Which place gives me the biggest discount?”</i></p>
+      <div class="grid2 pp">
+        <div class="blk pain"><span class="lbl">Pain points</span><p>Choice overload sets in, the discount % is hidden until you go deeper, and availability isn’t clear up front.</p></div>
+        <div class="blk opp"><span class="lbl">Opportunities</span><p>Show discount and distance on every card, add a “best value near you” sort, and tailor picks to group size.</p></div>
+      </div>
+    </article>
+    <article class="card neg">
+      <header class="card-h">
+        <span class="card-n">03</span>
+        <h3>Evaluation & Compare</h3>
+        <span class="emo">Anxious</span>
+      </header>
+      <p class="goal"><span class="lbl">Goal</span>Pick the right venue with confidence.</p>
+      <div class="grid2">
+        <div class="blk"><span class="lbl">Actions</span><p>Opens the restaurant page; studies photos, menu, ratings and reviews; compares deals (up to 50% off) and prime vs off-peak discount slots.</p></div>
+        <div class="blk"><span class="lbl">Touchpoints</span><div class="chips"><span class="chip">Restaurant detail page</span><span class="chip">Menu & photos</span><span class="chip">Reviews</span><span class="chip">Deal banner</span></div></div>
+      </div>
+      <p class="think"><span class="lbl">Thinking</span><i>“Is it worth it? Is the discount real? Will everyone in my group be happy here?”</i></p>
+      <div class="grid2 pp">
+        <div class="blk pain"><span class="lbl">Pain points</span><p>The discount shrinks at prime-time slots, the minimum-bill fine print is confusing, and reviews are hard to trust.</p></div>
+        <div class="blk opp"><span class="lbl">Opportunities</span><p>A transparent “you save ₹X” calculator, a plain-language terms summary, and verified diner reviews.</p></div>
+      </div>
+    </article>
+    <article class="card pos">
+      <header class="card-h">
+        <span class="card-n">04</span>
+        <h3>Booking</h3>
+        <span class="emo">Committed</span>
+      </header>
+      <p class="goal"><span class="lbl">Goal</span>Reserve a table and lock in the deal.</p>
+      <div class="grid2">
+        <div class="blk"><span class="lbl">Actions</span><p>Selects date, time and guest count; reviews the applicable discount; pays a nominal booking fee if required; confirms the reservation.</p></div>
+        <div class="blk"><span class="lbl">Touchpoints</span><div class="chips"><span class="chip">Booking widget</span><span class="chip">Payment screen</span><span class="chip">Confirmation page</span></div></div>
+      </div>
+      <p class="think"><span class="lbl">Thinking</span><i>“Did it actually confirm? Will the table be ready? What do I show when I arrive?”</i></p>
+      <div class="grid2 pp">
+        <div class="blk pain"><span class="lbl">Pain points</span><p>The discount can change as the slot changes mid-booking, and there’s doubt about whether the restaurant will honour it.</p></div>
+        <div class="blk opp"><span class="lbl">Opportunities</span><p>Instant confirmation plus a restaurant acknowledgement, add-to-calendar, and a clear “show this at the venue” pass.</p></div>
+      </div>
+    </article>
+    <article class="card pos">
+      <header class="card-h">
+        <span class="card-n">05</span>
+        <h3>Pre-arrival</h3>
+        <span class="emo">Anticipating</span>
+      </header>
+      <p class="goal"><span class="lbl">Goal</span>Get to the venue smoothly.</p>
+      <div class="grid2">
+        <div class="blk"><span class="lbl">Actions</span><p>Receives a confirmation and reminder, gets directions, and can reschedule or cancel if plans shift.</p></div>
+        <div class="blk"><span class="lbl">Touchpoints</span><div class="chips"><span class="chip">SMS / WhatsApp / app alert</span><span class="chip">Booking pass</span><span class="chip">Maps integration</span></div></div>
+      </div>
+      <p class="think"><span class="lbl">Thinking</span><i>“How do I get there? Can I still change this booking if something comes up?”</i></p>
+      <div class="grid2 pp">
+        <div class="blk pain"><span class="lbl">Pain points</span><p>There’s no reminder and the booking is hard to find again later; the cancellation policy is unclear.</p></div>
+        <div class="blk opp"><span class="lbl">Opportunities</span><p>A smart reminder with directions and ETA, one-tap reschedule, and an optional pre-order to skip the wait.</p></div>
+      </div>
+    </article></div>
+
+  <div class="sec-h two">
+    <span class="k">UC 2</span>
+    <h2>Paying the bill</h2>
+    <span class="count">Stages 06&ndash;09</span>
+  </div>
+  <div class="cards">
+    <article class="card pos">
+      <header class="card-h">
+        <span class="card-n">06</span>
+        <h3>Arrival & Dining</h3>
+        <span class="emo">Relaxed</span>
+      </header>
+      <p class="goal"><span class="lbl">Goal</span>Be seated and enjoy the meal.</p>
+      <div class="grid2">
+        <div class="blk"><span class="lbl">Actions</span><p>Arrives, shows the booking, gets seated, then orders and eats.</p></div>
+        <div class="blk"><span class="lbl">Touchpoints</span><div class="chips"><span class="chip">Restaurant staff</span><span class="chip">Booking pass in the app</span></div></div>
+      </div>
+      <p class="think"><span class="lbl">Thinking</span><i>“Will the staff recognise my Swiggy booking? Will the discount actually apply at the end?”</i></p>
+      <div class="grid2 pp">
+        <div class="blk pain"><span class="lbl">Pain points</span><p>Staff are sometimes unaware of the Dineout booking, and it’s unclear whether to mention the deal before ordering.</p></div>
+        <div class="blk opp"><span class="lbl">Opportunities</span><p>Auto-notify the restaurant’s POS and show an in-app “you’re checked in” status.</p></div>
+      </div>
+    </article>
+    <article class="card neg">
+      <header class="card-h">
+        <span class="card-n">07</span>
+        <h3>Requesting the Bill</h3>
+        <span class="emo">Hurried</span>
+      </header>
+      <p class="goal"><span class="lbl">Goal</span>Start the payment through Dineout.</p>
+      <div class="grid2">
+        <div class="blk"><span class="lbl">Actions</span><p>Asks for the bill, then opens Swiggy › Dineout › <b>Pay Bill</b> for that restaurant and enters the bill amount.</p></div>
+        <div class="blk"><span class="lbl">Touchpoints</span><div class="chips"><span class="chip">Pay Bill screen</span><span class="chip">The restaurant’s paper / POS bill</span></div></div>
+      </div>
+      <p class="think"><span class="lbl">Thinking</span><i>“Where’s the Pay Bill option again? Do I enter the pre-tax or the post-tax amount?”</i></p>
+      <div class="grid2 pp">
+        <div class="blk pain"><span class="lbl">Pain points</span><p>Pay Bill is hard to find at the table, there’s confusion over which amount to enter, and in-restaurant network is weak.</p></div>
+        <div class="blk opp"><span class="lbl">Opportunities</span><p>Scan-the-bill / QR-to-pay at the table, clear “enter the total bill amount” guidance, and an offline-tolerant flow.</p></div>
+      </div>
+    </article>
+    <article class="card pos">
+      <header class="card-h">
+        <span class="card-n">08</span>
+        <h3>Applying Offer & Paying</h3>
+        <span class="emo">Delighted</span>
+      </header>
+      <p class="goal"><span class="lbl">Goal</span>Pay less by using the deal.</p>
+      <div class="grid2">
+        <div class="blk"><span class="lbl">Actions</span><p>The app shows the discount (typically 30–50%) plus card and Dinecash offers; picks a method (UPI, card, Swiggy Money) and pays the net amount.</p></div>
+        <div class="blk"><span class="lbl">Touchpoints</span><div class="chips"><span class="chip">Discount summary</span><span class="chip">Payment options</span><span class="chip">HDFC card offer</span><span class="chip">Extra coupons</span></div></div>
+      </div>
+      <p class="think"><span class="lbl">Thinking</span><i>“How much did I save? Is the best possible combination of offers applied?”</i></p>
+      <div class="grid2 pp">
+        <div class="blk pain"><span class="lbl">Pain points</span><p>Minimum-bill thresholds gate the card offers, offers don’t stack clearly, and payments occasionally fail.</p></div>
+        <div class="blk opp"><span class="lbl">Opportunities</span><p>Auto-apply the best offer combination, a live savings counter, and reliable payment with an instant receipt.</p></div>
+      </div>
+    </article>
+    <article class="card pos">
+      <header class="card-h">
+        <span class="card-n">09</span>
+        <h3>Post-payment & Loyalty</h3>
+        <span class="emo">Loyal</span>
+      </header>
+      <p class="goal"><span class="lbl">Goal</span>Confirm the savings and feel pulled to return.</p>
+      <div class="grid2">
+        <div class="blk"><span class="lbl">Actions</span><p>Gets the receipt and savings summary, earns Dinecash / cashback, rates the restaurant, and shares with friends.</p></div>
+        <div class="blk"><span class="lbl">Touchpoints</span><div class="chips"><span class="chip">Payment confirmation</span><span class="chip">Dinecash wallet</span><span class="chip">Rating prompt</span><span class="chip">Referral link</span></div></div>
+      </div>
+      <p class="think"><span class="lbl">Thinking</span><i>“Nice — I saved ₹X tonight. Where should we go next time?”</i></p>
+      <div class="grid2 pp">
+        <div class="blk pain"><span class="lbl">Pain points</span><p>Cashback redemption rules are unclear and there’s no nudge to rebook.</p></div>
+        <div class="blk opp"><span class="lbl">Opportunities</span><p>A “rebook / similar nearby” prompt, Dinecash expiry reminders, and a review-for-reward loop.</p></div>
+      </div>
+    </article></div>
+
+  <section class="take">
+    <h2>What the map tells us</h2>
+    <p class="sub">Three takeaways a product team could act on next.</p>
+    <div class="grid3">
+      <div class="ti"><span class="k">Friction point 1</span>
+        <p><b>Evaluation.</b> Hidden discounts and confusing fine print make choosing stressful. Make savings transparent before the tap, not after.</p></div>
+      <div class="ti"><span class="k">Friction point 2</span>
+        <p><b>Paying the bill.</b> Finding Pay Bill at the table, on weak Wi-Fi, is the sharpest dip. A QR-to-pay flow would rescue the climax of the journey.</p></div>
+      <div class="ti"><span class="k">The pay-off</span>
+        <p><b>Savings drive loyalty.</b> The emotional high is the moment the discount lands. Reinforce it with clear savings totals and a reason to rebook.</p></div>
+    </div>
+  </section>
+
+  <footer>Swiggy Dineout &middot; Dine-In User Journey Map &middot; Discover &rarr; Book &rarr; Dine &rarr; Pay</footer>
+</div>
+</body>
+</html>
